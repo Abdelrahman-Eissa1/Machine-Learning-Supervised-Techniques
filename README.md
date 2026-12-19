@@ -1,49 +1,45 @@
 # Supervised Machine Learning: Implementations & Analysis
 
-This repository is a comprehensive collection of core Machine Learning algorithms implemented from the ground up, focusing on statistical foundations, classification theory, and optimization techniques.
+Exercises from my supervised machine learning course in the BSc Artificial Intelligence at JKU Linz. Some algorithms are implemented from scratch in NumPy (logistic regression, Gaussian discriminant analysis, evaluation metrics). Others are analysed with scikit-learn (k-NN, SVMs, decision trees, random forests), with the focus on tuning, evaluation and interpretation.
 
-## 🛠 Project Modules
+## 🛠 Modules
 
-### 🧪 [Statistical Foundations & Stochastic Generation](./Mathematical-Foundations-AI)
-*   Implemented high-dimensional data generation using NumPy's vectorized operations.
-*   Visualized bivariate distributions to analyze stochastic density.
+### 🧪 [Statistical Foundations: Bivariate Normal Data](./Mathematical-Foundations-AI)
+*   Generated 100,000+ samples from a bivariate normal distribution with vectorized NumPy.
+*   Visualized the density with alpha blending.
 
-### 🤖 [Classification Analysis: k-Nearest Neighbors](./k-Nearest-Neighbors-Analysis)
-*   Architected a complete k-NN pipeline including 10-Fold Cross-Validation.
-*   Performed hyperparameter optimization ($k$-tuning) to identify the bias-variance tradeoff.
-*   Benchmarked model robustness against stochastic label noise and high-dimensional "noisy" features.
+### 🤖 [k-Nearest Neighbors with Cross-Validation](./k-Nearest-Neighbors-Analysis)
+*   Wrote the 10-fold cross-validation loop and the zero-one loss myself; the k-NN classifier is scikit-learn's.
+*   Tuned $k$ and plotted the error curve to show the bias-variance tradeoff.
 
-### 📈 [Gaussian Discriminant Analysis (GDA)](./Gaussian-Discriminant-Analysis)
-*   Implemented a Quadratic Discriminant Analysis (QDA) classifier from scratch.
-*   Utilized Maximum Likelihood Estimation (MLE) to estimate class-specific means and covariance matrices.
-*   Mapped quadratic decision boundaries for multivariate normal distributions.
+### 📈 [Gaussian Discriminant Analysis (from scratch)](./Gaussian-Discriminant-Analysis)
+*   Implemented a quadratic Gaussian classifier in NumPy.
+*   Estimated class means and covariance matrices with maximum likelihood.
+*   Derived and plotted the quadratic decision boundary.
 
-### ⚖️ [Model Evaluation & Bias-Variance Analysis](./Model-Evaluation-and-Bias-Variance)
-*   Simulated the Bias-Variance tradeoff to analyze model complexity vs. generalization error.
-*   Decomposed Expected Prediction Error (EPE) into Squared Bias, Variance, and Irreducible Noise.
-*   Implemented core evaluation metrics: Precision, Recall, F1-Score, and Confusion Matrix analysis.
+### ⚖️ [Model Evaluation & Bias-Variance](./Model-Evaluation-and-Bias-Variance)
+*   Simulated the bias-variance tradeoff with polynomial regression of increasing degree.
+*   Implemented precision, recall and F1 from confusion-matrix counts.
 
-### 🛡️ [SVM: Kernel Analysis & Optimization](./SVM-Kernel-Analysis-Optimization)
-*   Implemented Support Vector Machines using Polynomial and RBF kernels.
-*   Analyzed the mathematical foundations of KKT conditions and dual optimization.
-*   Visualized decision margins and identified support vectors for complex datasets.
+### 🛡️ [SVM: Kernel Analysis](./SVM-Kernel-Analysis-Optimization)
+*   Trained SVMs with polynomial and RBF kernels (scikit-learn) and plotted decision boundaries and support vectors.
+*   Covered the theory in the course exercise: Lagrangian, KKT conditions and the dual problem.
 
-### 🌳 [Decision Tree Optimization & Benchmarks](./Decision-Tree-Optimization-Benchmarks)
-*   Implemented Gini Impurity logic and Decision Tree classifiers.
-*   Performed automated hyperparameter tuning via Randomized Search.
-*   Benchmarked performance vs. k-NN and SVM on the Fashion MNIST dataset.
+### 🌳 [Decision Trees & Benchmarks](./Decision-Tree-Optimization-Benchmarks)
+*   Tuned decision trees (depth, Gini vs. entropy) with randomized search.
+*   Compared decision trees, k-NN and SVM on Fashion-MNIST by accuracy and run time.
 
 ### 🧩 [Ensemble Learning & Interpretability](./Ensemble-Learning-Interpretability)
-*   Derived the mathematical equivalence of AdaBoost to Forward Stagewise Modeling.
-*   Implemented Random Forest classifiers with pixel-level feature importance mapping.
-*   Conducted a comparative study on clothing patterns using Fashion MNIST.
+*   Theory: AdaBoost as forward stagewise additive modeling with exponential loss.
+*   Trained a random forest to tell dresses from bags in Fashion-MNIST and mapped which pixels it relies on.
 
-### 📉 [Logistic Regression from Scratch](./Logistic-Regression-from-Scratch)
-*   Implemented a full Logistic Regression pipeline using NumPy.
-*   Developed manual Binary Cross-Entropy loss and Analytical Gradient functions.
-*   Performed model evaluation using ROC Curves and AUC scores.
+### 📉 [Logistic Regression (from scratch)](./Logistic-Regression-from-Scratch)
+*   Implemented logistic regression in NumPy: binary cross-entropy loss, analytical gradient and gradient descent with a stopping criterion.
+*   Evaluated with ROC curves and AUC.
+
+## 📂 Data
+The Fashion-MNIST modules download their data automatically. The other modules expect the course's CSV files (`DataSet1.csv`, `normal.csv`, `radial_data.csv`, `DataSet_LR_a.csv`) next to the script; these course files are not included in this repository.
+
 ## 🧰 Tech Stack
-*   **Languages:** Python 3.x
-*   **Scientific Computing:** NumPy, SciPy
-*   **Machine Learning:** Scikit-Learn (Model Selection & Metrics)
-*   **Data Visualization:** Matplotlib
+*   **Language:** Python 3
+*   **Libraries:** NumPy, pandas, scikit-learn, Matplotlib, Seaborn (see [`requirements.txt`](requirements.txt))
